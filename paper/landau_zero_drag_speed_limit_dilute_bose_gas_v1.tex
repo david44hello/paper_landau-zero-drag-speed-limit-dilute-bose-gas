@@ -1,0 +1,1168 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,amsthm,booktabs,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+
+\hypersetup{
+  pdftitle={Quantum Mechanics Proves Landau's Zero-Drag Speed Limit in a Dilute Bose Gas},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2.5em}
+
+\title[Landau's Zero-Drag Speed Limit in a Dilute Bose Gas]{Quantum Mechanics Proves Landau's Zero-Drag Speed Limit in a Dilute Bose Gas}
+\author{Dave Goel}
+\subjclass[2020]{Primary 82C10; Secondary 81V73, 82B10, 82D50}
+\keywords{dilute Bose gas, Landau criterion, Bogoliubov dispersion, superfluid drag, hard spheres, quantum depletion, sonic threshold}
+
+\begin{document}
+\raggedbottom
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25440940}{First version: December 20, 2026}.\footnotemark[1]\quad This version: December 20, 2026.
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+We derive Landau's threshold for drag on a moving obstacle from the many-body Schr\"odinger evolution of a three-dimensional Bose gas at zero temperature. We treat hard spheres and fixed bounded nonnegative radial interactions of finite range and positive scattering length. Taking the thermodynamic limit before the dilute limit, we prove convergence of real-time density fluctuations on the healing scale to the free field with Bogoliubov dispersion. A smooth localized potential of fixed strength in fluctuation units produces a coherent state. We obtain the joint distribution of transferred energy and momentum and prove convergence of their means. Taking long times last gives the drag law and the instantaneous limiting force. For a uniformly moving profile of nonzero integral, the power vanishes at and below the sound speed $4\sqrt{\pi\rho a}$ and is positive above it. For such a profile at the sound speed the mean energy remains bounded while the ground-state survival probability decays by a power law.\footnotemark[2]\textsuperscript{,}\footnotemark[3]
+\end{abstract}
+\footnotetext[1]{Public chronology (all times UTC; \href{https://github.com/david44hello/paper_landau-zero-drag-speed-limit-dilute-bose-gas/tree/main/timestamps}{timestamp proofs} on GitHub):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt,partopsep=0pt]
+\item \textbf{2026-12-20, 06:24 UTC} --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25440940}{doi:10.5281/zenodo.25440940} (latest version at \href{https://doi.org/10.5281/zenodo.25440939}{doi:10.5281/zenodo.25440939}); GitHub (tag \texttt{v1}): \url{https://github.com/david44hello/paper_landau-zero-drag-speed-limit-dilute-bose-gas/tree/v1}
+\end{itemize}}
+\footnotetext[2]{Lean formalization forthcoming.}
+\footnotetext[3]{Polished version of paper forthcoming.}
+
+\section{The moving obstacle problem}
+
+A potential traveling at velocity $v$ can supply frequency $v\cdot k$ at momentum $k$.
+For a wave of energy $E(k)$ the resonance condition is $v\cdot k=E(k)$.
+Landau's criterion \cite{Landau} and the dispersion relation of Bogoliubov
+\cite{Bog} predict a threshold at the speed of sound. We obtain this resonance
+condition, the strength of the response and the distribution of excitations
+from the many-body ground state.
+
+\subsection{Model and scales}
+We set $\hbar=2m=1$. On a periodic cube of side $L$ take $N$ identical
+bosons with kinetic energy $-\sum_j\Delta_j$. The pair interaction is either
+a hard core of exclusion distance $a>0$, imposed by the Dirichlet form
+on the open allowed set, or a fixed bounded measurable radial function
+$u\ge0$ of compact support with positive scattering length $a$. In the
+second case add the sum of the periodized $u(x_i-x_j)$ over $i<j$.
+Our scattering convention uses the solution of $(-\Delta+u/2)w=0$
+equal to $1-a/|x|$ outside the range. We start in any ground state.
+
+Write $\rho=N/L^3$. Use length unit $\ell=(\rho a)^{-1/2}$,
+time unit $\ell^2$ and energy unit $\ell^{-2}$. In these coordinates
+the density is $D=\rho\ell^3=(\rho a^3)^{-1/2}$, the scattering length
+is $1/D$ and the scaled torus has side $K=L/\ell$ and volume $V=K^3$.
+Let $H$ denote the scaled Hamiltonian minus its ground energy and
+$P_{\rm tot}$ the total momentum in units $\ell^{-1}$.
+For real $f\in C_c^\infty(\mathbb R^3)$ set
+\[
+ X(f)=D^{-1/2}\Big(\sum_j f(x_j)-D\int f(x)\,dx\Big),
+ \qquad W(f)=\exp(iX(f)).
+\]
+Here $x_j$ is a scaled position, and the test in the sum is periodized.
+We study a drive $X(f_t)$ with $f_t(x)=U(x-vt)$ or, more generally,
+a smooth real family with common compact support on each bounded time
+interval. Each particle then sees the potential $D^{-1/2} f_t$ in
+scaled energy units. Subtracting the spatial mean term changes only a
+scalar phase. There is no infinitesimal parameter multiplying $f_t$
+after this scaling.
+
+All gas limits mean that the upper limit of the absolute error as
+$L,N\to\infty$ at fixed density tends to zero as $\rho\downarrow0$,
+uniformly in the initial ground state. Equivalently one may allow
+$N/L^3$ to approach each fixed density, using the actual density in
+the units. We require no uniqueness of thermodynamic accumulation values at
+fixed density. Each time interval is fixed in these limits. Long-time
+statements refer to the resulting limiting law.
+
+\subsection{Results}
+Use the Fourier transform $\widehat f(k)=\int e^{-ik\cdot x}f(x)\,dx$
+and measure $d\bar k=dk/(2\pi)^3$. Put
+\[
+ c=4\sqrt\pi,\qquad E(k)=|k|\sqrt{|k|^2+c^2},\qquad S(k)=|k|^2/E(k).
+\]
+At the origin set $S=0$. On symmetric Fock space over
+$L^2(\mathbb R^3,d\bar k)$ let $\Omega_{\rm G}$ be the vacuum and write
+\[
+ H_{\rm G}=d\Gamma(E),\quad P_{\rm G}^{\rm tot}=d\Gamma(k),\qquad
+ X_{\rm G}(f)=a^*(u_f)+a(u_f),\quad u_f=\sqrt S\,\widehat f,\qquad
+ W_{\rm G}(f)=e^{iX_{\rm G}(f)} .
+\]
+Creation is linear and annihilation antilinear. We use inner products linear
+in their second argument. The notation $d\Gamma$ means the sum of copies of
+a one-particle operator in each particle sector, zero on the vacuum.
+
+\begin{theorem}[Dynamics and excitation law]\label{thm:main}
+In the gas limits the following assertions hold.
+\begin{enumerate}
+\item Every finite ordered product of the time translates
+$e^{itH}W(f)e^{-itH}$ has ground-state expectation converging to the
+vacuum expectation with $H_{\rm G},W_{\rm G}$. For a single density
+insertion $X(f)$ on the ground vector the joint energy--momentum
+measure tends weakly to
+\[
+   S(k)|\widehat f(k)|^2\,d\bar k\,\delta_{E(k)}(d\omega).
+\]
+Its first energy moment converges as well.
+\item Evolve from time zero to $T$ with $H+X(f_t)$ and measure
+$(H,P_{\rm tot})$ after switching the potential off. The joint distribution
+converges weakly to the law of the sum of $(E(k),k)$ over a Poisson
+point process with intensity
+\begin{equation}\label{eq:poisson}
+   d\lambda_T(k)=S(k)\left|\int_0^T e^{itE(k)}
+                         \widehat f_t(k)\,dt\right|^2d\bar k .
+\end{equation}
+The mean energy and momentum converge to
+$\int (E(k),k)\,d\lambda_T(k)$. In fact the driven state converges strongly
+in the sense of Section~\ref{subsec:strong} (proved in Section~\ref{subsec:driven-approx})
+to a coherent state, up to a phase.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Drag]\label{thm:drag}
+Let $U\in C_c^\infty(\mathbb R^3;\mathbb R)$ and $f_t(x)=U(x-vt)$.
+After the gas limits let $T\to\infty$. The mean rate of transfer
+of energy and momentum to the gas is
+\begin{equation}\label{eq:rate}
+ (\mathcal P(v),\mathcal F(v))
+ =2\pi\int (E(k),k)\, S(k)|\widehat U(k)|^2
+             \delta(E(k)-k\cdot v)\,d\bar k .
+\end{equation}
+The integral means the angular integral in Section~\ref{sec:drag},
+with zero value for $|v|\le c$. We have $\mathcal P=v\cdot\mathcal F$.
+If $\int U\ne0$, then $\mathcal P>0$ for $|v|>c$, so the limiting
+threshold in physical velocity units is $4\sqrt{\pi\rho a}$.
+At $|v|=c$ the limiting mean energy stays bounded while the mass
+at zero energy in the limiting distribution is
+$T^{-|\widehat U(0)|^2/(3\pi^2 c)+o(1)}$.
+\end{theorem}
+
+Equation~\eqref{eq:rate} also gives the instantaneous limiting force on the gas
+just before switch-off, which agrees in the long-time limit with the time
+derivative of the measured momentum after switch-off, as proved in
+Section~\ref{sec:drag}. The force on the obstacle has the opposite sign to
+$\mathcal F$. The dispersion here describes the states seen by density
+fluctuations. Sharing momentum among several phonons can give a smaller energy.
+We do not identify the bottom of each microscopic momentum sector, or
+take the infinite-time limit at fixed gas parameter.
+
+\subsection{Relation to earlier work}
+Astrakharchik and Pitaevskii \cite{AP} derived the drag on a heavy
+point impurity using the Gross--Pitaevskii equation, and Suzuki \cite{Suzuki}
+predicted the logarithmic growth of the excitation count at the sonic threshold
+for a Bogoliubov point source without giving the full angular calculation.
+Our test is smooth on the healing scale. We derive the field producing the
+drag directly from the many-body Hamiltonian in the stated order of limits,
+retain its joint energy and momentum statistics, pass the actual work to the
+limit, and derive the sonic exponent independently in Section~\ref{sec:drag}.
+Rigorous excitation spectra in the Gross--Pitaevskii regime
+\cite{BBCS} and in a mean-field infinite-volume regime \cite{DN}
+use different relations between the box and the interaction.
+Here the box first becomes arbitrarily large at fixed density and fixed
+physical interaction. For complementary equilibrium studies of Bose--Einstein
+condensation and superfluidity in dilute three-dimensional and two-dimensional
+Bose gases and the three-dimensional Bose--Hubbard model, see
+\cite{Goel3D,GoelBH,Goel2D}.
+
+Our starting points are the two depletion theorems
+\cite{Hard,Soft}. Their proofs build on the local lower-bound method
+of \cite{FJG} and density estimates from \cite{BEC,BECsoft}; we rely only
+on the positive scalar remainders and depletion bounds established in
+\cite{Hard,Soft}, independently of sign and octant conventions in the
+printed proof of \cite[Lemma~A.1]{FJG}.
+We use in particular the positive remainders in their proofs.
+They control a local annihilation operator after averaging a test
+over centers. This gives the static Gaussian law. Its covariance
+and the total depletion then give equality in a Hilbert space
+inequality, determining the current on bounded tests of bounded energy.
+The remaining passage through the heat semigroup and the control of
+work are needed because the microscopic current contains derivatives at
+the interaction scale.
+
+\subsection{Ground-state representation and auxiliary units}
+For the hard core, \cite[Lemma~2.1]{Hard} allows use of the labelled
+Dirichlet operator. Each component supporting a ground vector has
+a simple positive first eigenfunction. Simultaneous translations
+preserve the component by continuity, hence fix this eigenfunction.
+The phases of a symmetric ground vector are constant on each such
+component and agree on components exchanged by permutations.
+Removing these component phases is a unitary operation that commutes with
+position multipliers, the unforced and forced evolutions, and simultaneous
+translations---the only observables entering the theorems before phase
+removal; for pure states this produces a nonnegative representative, and
+linearity extends the conclusions to mixtures. For the bounded interaction the
+positive ground function is unique by positivity improvement.
+It suffices by linearity to treat a normalized nonnegative ground
+vector $\Omega$, to which all auxiliary one-particle momentum estimates are
+applied directly. Put $\mu=\Omega^2\,dx_1\cdots dx_N$.
+We conjugate by $F\mapsto F\Omega$ on the occupied components and
+continue to write $H$ for the shifted operator in symmetric $L^2(\mu)$.
+The ground vector is now $1$, and the heat operators are positivity
+preserving, fix $1$ and are contractions in supremum norm. The form is
+\[
+       \mathcal E(F)=\int\sum_j|\nabla_j F|^2\,d\mu .
+\]
+For bounded form vectors the product-rule justification is given in
+Section~\ref{sec:current}. For general vectors one can first work
+locally inside the components and approximate the original form vector
+by smooth compactly supported vectors there, symmetrized by permutations.
+Their ratios to $\Omega$ are bounded on the supports by interior
+positivity and continuity. The identity on differences gives convergence
+of weighted gradients. The same argument gives the product rule with
+bounded Lipschitz multipliers at fixed volume.
+
+For Sections~\ref{sec:static}--\ref{sec:current} we allow a length unit
+$\sigma$ in place of $\ell$, with energy unit $\sigma^{-2}$, writing
+$D=\rho\sigma^3$, $K=L/\sigma$, $V=K^3$, $\alpha=\rho a\sigma^2$.
+In these units $E_\alpha(p)=|p|\sqrt{|p|^2+16\pi\alpha}$.
+As in \cite[Section~2 and final rescaling]{Hard} and
+\cite[Section~2]{Soft}, fix a sufficiently large $\alpha_0$,
+choose the nested integer box lengths at target density
+$\rho(\sqrt{\alpha_0}\ell)^3$, and round the torus side in those units
+to a multiple of the larger box length, adjusting $\sigma$. At fixed
+density this relative adjustment tends to zero. The scales with
+fixed-factor margins of those papers are unchanged in order, and
+$\alpha\to\alpha_0$. In particular their estimates apply before
+letting the density tend to zero. To convert back use
+$x_{\rm healing}=\sqrt\alpha\,x$, $D_{\rm healing}=D/\alpha^{3/2}$,
+$H_{\rm healing}=H/\alpha$ and test
+$\alpha^{3/4} f(\sqrt\alpha\,x)$ in $X$.
+Under this unitary dilation of tests, $E_\alpha/\alpha$ becomes
+$E$ and $S_\alpha$ becomes $S$. All products and comparisons can
+equivalently be made first with fixed tests in the auxiliary units and
+then with their limits under this dilation, as detailed below.
+
+\section{The static Gaussian field}\label{sec:static}
+
+We first derive a central limit theorem for the position observables. The main
+input is the positive quasiparticle energy retained in the proofs of the
+depletion estimates. A translated test samples only a small part of a
+large Neumann box. Averaging its center converts the energy bound per
+unit volume into an annihilation estimate for that test.
+
+\begin{proposition}\label{prop:static}
+For either interaction and every fixed finite list of real tests
+$f_j\in C_c^\infty(\mathbb R^3)$, the joint law of the $X(f_j)$ under
+$\mu$ is asymptotically centered Gaussian with covariance
+\[
+ C_\alpha(f,g)=\int_{\mathbb R^3}
+      \overline{\widehat f(p)}\,\widehat g(p)\, S_\alpha(p)
+      \frac{dp}{(2\pi)^3},\qquad
+ S_\alpha(p)=\frac{|p|}{\sqrt{|p|^2+16\pi\alpha}} .
+\]
+More precisely, in the iterated limit,
+\[
+ \mathbb E_\mu W(f)=\exp\{-C_\alpha(f,f)/2\}+o(1),\qquad
+ \mathbb E_\mu X(f)X(g)=C_\alpha(f,g)+o(1).
+\]
+The errors are uniform for tests in compact families with a common
+compact support. In this sense the squares $X(f)^2$ are uniformly
+integrable as well.
+\end{proposition}
+
+\subsection{The box estimates}
+
+Use the scaling and nested partitions in \cite[Section~2]{Hard}
+or \cite[Section~2]{Soft}, respectively. We work in their intermediate
+units, with $\alpha$ in the indicated compact positive interval.
+Take a box $b$ of side $B\asymp D^u$ and volume $v=B^3$ at the larger
+of the two scales in the energy argument. Take the microcell side to be
+one and $u$ sufficiently small as in those papers. Write
+$u_p$, $p\in(\pi/B)\mathbb N_0^3$, for the real orthonormal Neumann
+cosines, $u_0=v^{-1/2}$, and $Q=1-|u_0\rangle\langle u_0|$ on the box.
+Let $a_p$ denote the corresponding annihilators. The number $N_+$
+of particles off $u_0$ splits as $N_L+N_H$ on the bands
+$0<|p|\le J/B$ and $|p|>J/B$, where $J\asymp B^{100}$.
+
+Select a box uniformly, then a center $y$ uniformly at distance greater
+than $\sqrt B$ from its faces. Put $f_y(x)=f(x-y)$. For large $D$ the
+translated support is inside the box. Resolve $\Omega$ into sectors
+specifying which particles are in the box, keeping the remaining
+coordinates as spectators. Write $\psi$ for these unnormalized vectors
+and $n$ for the box count. Below $\mathcal A$ means the box and center
+average together with the sector sum and spectator integration. In
+particular $\mathcal A\|\psi\|^2=1$. By translation invariance $X(f)$
+has the law computed by this averaging procedure for the box observable
+\[
+ A=\frac{d\Gamma(f_y)-D\int f}{\sqrt D}.
+\]
+Here $d\Gamma$ sums a one-particle operator over the particles in the box.
+The restricted vectors are independent of the choice of center.
+
+On $Dv/2\le n\le6Dv$ write $\psi=\phi+\eta$ with $\phi=F_1\psi$,
+$\eta=F_2\psi$ from \cite[(3.18)--(3.19)]{Hard} or \cite[(3.8)]{Soft}.
+These are the two complementary squared cutoffs in $N_L$. Their
+supports satisfy $N_L\le M/4$ and $N_L\ge M/8$, respectively, with
+$M\asymp Dv B^{-400}$. Set both pieces to zero outside these sectors
+and denote the remaining vector there by $\psi_{\rm out}$, zero on the
+middle sectors. For $C$ a unit cell let $n_C$ be its count and put
+$h(s)=s^2/(1+|s|)$. We write $\langle T\rangle_\xi=\langle\xi,T\xi\rangle$.
+
+The following are the precise inputs from \cite[Lemma~4.2]{Hard} and
+\cite[Lemma~3.4]{Soft}. In passing from a sum divided by the total volume
+to $\mathcal A$, every upper bound acquires the factor $v$.
+\begin{align}
+ \mathcal A\|\psi_{\rm out}\|^2+
+ \mathcal A\big[(n/(Dv)-1)^2\|\phi\|^2\big]
+    &\lesssim D^{-1}B^{-1/5}, \label{stat:counts}\\
+ \mathcal A\Big\langle d\Gamma\big(\min\{-\Delta_{\rm Neu,b},1\}\big)
+      +D\sum_{C\subset b}h(n_C/D-1)\Big\rangle_\eta
+    &\lesssim v B^{-1/5}, \label{stat:high}\\
+ \mathcal A\langle N_++J N_H\rangle_\phi
+    &\lesssim v B^{2-1/5}. \label{stat:number}
+\end{align}
+In \eqref{stat:counts} we used comparability of $h$ with the square
+on the bounded middle range. In \eqref{stat:high} the kinetic term
+dominates a constant times $M/B^2$ on the indicated support. Hence
+$\mathcal A\|\eta\|^2\lesssim D^{-1}B^{402-1/5}=o(1)$ and
+$\mathcal A\|\phi\|^2=1+o(1)$. Also $N_+^2\le 2M N_++2nN_H$
+on the low piece, so \eqref{stat:number} implies
+\begin{equation}\label{stat:small}
+ \mathcal A\|(N_++1)\phi\|^2=o(D).
+\end{equation}
+
+For the remaining input, let $T$ take coherent coordinates in the
+constant orbital, $(T\xi)(z)=\langle z|\xi\rangle=\xi_z$, with
+$|z\rangle=e^{-|z|^2/2}\sum_{k\ge0}z^k|k\rangle/\sqrt{k!}$.
+This is an isometry into the direct integral of excitation Fock spaces
+with measure $d\lambda(z)=d^2z/\pi$. For $|z|^2\le2n$ put
+$s=|z|^2/(Dv)$ and $\zeta=z/|z|$ with value one at zero. Use the
+coefficients of \cite[(3.25)--(3.27)]{Hard} or
+\cite[(3.10)--(3.12)]{Soft}, in the following common notation:
+\[
+ t_p=sD\widehat g(p),\qquad
+ D_p=\sqrt{\tau_p(\tau_p+2t_p)},\qquad
+ \widetilde D_p=
+ \begin{cases}D_p &\text{on the low band},\\ D_p/J &\text{on the high band}.\end{cases}
+\]
+Here $g$ is the scattering weight in the respective box estimate.
+It is nonnegative, supported at distance $O(D^{-1})$ from zero,
+with $D\widehat g(0)=8\pi\alpha+o(1)$ by \cite[(3.4)]{Hard}
+and \cite[Section~3.4]{Soft}. In both cases $\tau_p\asymp |p|^2$,
+and $\tau_p-|p|^2=O(B^{-2})$ on the low band. Rotate the
+excitation operators before diagonalizing, so that
+\[
+ \bar\zeta a_p=U_p b_p+V_p b_p^*,\qquad
+ U_p^2-V_p^2=1,\quad U_p^2+V_p^2=(\tau_p+t_p)/D_p,\quad
+ 2U_p V_p=-t_p/D_p,\quad U_p>0 .
+\]
+The $b_p$ satisfy the canonical commutation relations. In the convention
+of \cite[(3.26)]{Hard} our $b_p$ is the displayed annihilator there
+multiplied by $\bar\zeta$. The retained energy bound is
+\begin{equation}\label{stat:qp}
+ \mathcal A\int_{|z|^2\le2n}\sum_{p\ne0}
+        \widetilde D_p \|b_p\phi_z\|^2\,d\lambda(z)
+       \lesssim v B^{-1/5}.
+\end{equation}
+
+\subsection{Linearization of the observable}
+
+Write $k=Q f_y$ and on the full direct integral define the
+self-adjoint field
+\[
+ L_z=\frac{z a^*(k)+\bar z a(k)}{\sqrt{Dv}}.
+\]
+We use $L$ for this decomposable operator. Coherent projection gives
+$T a_0^*=\bar z T$ and $\|(T a_0-zT)\xi\|^2=\|\xi\|^2$ on finite
+particle vectors. The latter follows from $T^* zT=a_0$ and
+$T^*|z|^2T=a_0 a_0^*$. On a fixed $n$-particle vector $\xi$,
+expansion into the constant and excited blocks gives
+\begin{align*}
+ (T A-LT)\xi
+ &=\frac{(n/v-D)\int f}{\sqrt D}T\xi
+ +\frac{1}{\sqrt D}T\left[d\Gamma(Q f_y Q)
+             -\frac{\int f}{v}N_+\right]\xi\\
+ &\quad+\frac{1}{\sqrt{Dv}}(T a_0-zT)a^*(k)\xi .
+\end{align*}
+For $\xi=e^{itA}\phi$ the first term has averaged squared norm
+$O_f(B^{-1/5})$ by \eqref{stat:counts}. The other terms have norms
+bounded by $C_f\|(N_++1)\xi\|/\sqrt D$ and
+$C_f\|(N_++1)^{1/2}\xi\|/\sqrt{Dv}$, respectively.
+
+For bounded $t$ we have
+$\|(N_++1)e^{itA}\phi\|\le C_{t,f}\|(N_++1)\phi\|$.
+Indeed, conjugation replaces $N_+$ by $d\Gamma(U^*Q U)$ with
+$U=e^{it f_y/\sqrt D}$. Since
+$\|(U-1)u_0\|\le |t|\,\|f\|_2/\sqrt{Dv}$, the constant diagonal entry
+is $O_{t,f}((Dv)^{-1})$, each mixed block is
+$O_{t,f}((Dv)^{-1/2})$, and the excited diagonal block is a contraction.
+After second quantization the mixed blocks on excitation sector $j$
+have norms bounded by $C_{t,f}\sqrt{n(j+1)/(Dv)}$. Summing with at
+most three overlapping output sectors proves the bound. Thus
+\eqref{stat:small} and integration of the derivative of
+$e^{-itL}T e^{itA}\phi$ yield
+\begin{equation}\label{stat:lin}
+ \mathcal A\|(T A-LT)\phi\|^2=o(1),\qquad
+ \mathcal A\|T e^{itA}\phi-e^{itL}T\phi\|^2=o(1).
+\end{equation}
+At fixed particle number all coherent coordinates here have Gaussian
+tails times polynomials, which justifies differentiation on the field
+domain.
+
+\subsection{Averaged annihilation and the limiting covariance}
+
+On $|z|^2\le2n$, write $k_p=\langle u_p,f_y\rangle$ for $p\ne0$.
+Since $(U_p+V_p)^2=\tau_p/D_p$, we have
+\[
+ L_z=c_z+c_z^*,\qquad
+ c_z=\sqrt{s}\sum_{p\ne0} k_p\sqrt{\tau_p/D_p}\, b_p,\qquad
+ \sigma_z^2=[c_z,c_z^*]=s\sum_{p\ne0}|k_p|^2\tau_p/D_p .
+\]
+In particular $\sigma_z^2\lesssim\|f\|_2^2$ and
+\begin{equation}\label{stat:weights}
+ \sup_{p\ne0}\frac{s\tau_p}{D_p\widetilde D_p}\lesssim 1 .
+\end{equation}
+On the low band the ratio is $s/(\tau_p+2sD\widehat g(p))$.
+The support and mass bounds on $g$ give $D\widehat g(p)\ge c>0$
+uniformly there, since $J/B=o(D)$. On the high band $|t_p|$ is bounded
+and $\tau_p\gtrsim J^2/B^2$, so the extra factor $J$ is harmless.
+
+For any square summable vector coefficients $\xi_p$ independent of $y$,
+\[
+ \operatorname{avg}_y\left\|\sum_{p\ne0} k_p \xi_p\right\|^2
+    \lesssim v^{-1}\|f\|_1^2\sum_{p\ne0}\|\xi_p\|^2 .
+\]
+Extend $\sum_p u_p \xi_p$ by zero outside the box, apply Young's
+convolution inequality and divide by the center volume $(1-o(1))v$.
+Using \eqref{stat:weights} and \eqref{stat:qp} now gives
+\begin{equation}\label{stat:ann}
+ \mathcal A\int_{|z|^2\le2n}\|c_z\phi_z\|^2\,d\lambda(z)
+       \lesssim_f B^{-1/5}=o(1).
+\end{equation}
+The calculation may first be made with a finite frequency cutoff.
+At fixed parameters the coefficients $U_p,V_p$ are bounded and
+$\sum_p V_p^2<\infty$ by their $O(|p|^{-4})$ squared tail.
+The fields therefore converge on finite particle vectors, and the
+estimate passes by Fatou's lemma.
+
+For $\xi=\phi_z$ put $\chi(t)=\langle\xi,e^{itL_z}\xi\rangle$.
+The identity $[c_z,e^{itL_z}]=it\sigma_z^2 e^{itL_z}$ gives
+\[
+ |\chi'(t)+t\sigma_z^2\chi(t)|\le2\|\xi\|\|c_z\xi\|,
+ \qquad
+ \big|\,\|L_z\xi\|-\sigma_z\|\xi\|\,\big|\le2\|c_z\xi\| .
+\]
+The second inequality uses $\|c_z^*\xi\|^2=\sigma_z^2\|\xi\|^2+
+\|c_z\xi\|^2$. Integrating the first inequality replaces $\chi(t)$ by
+$e^{-t^2\sigma_z^2/2}\|\xi\|^2$ at cost at most
+$2|t|\|\xi\|\|c_z\xi\|$. By \eqref{stat:ann} the integrated errors for
+the characteristic function and second moment tend to zero.
+
+The measure given by $\mathcal A\,\|\phi_z\|^2 d\lambda(z)$ on
+$|z|^2\le2n$ has mass $1+o(1)$ and $s\to1$ in measure.
+Indeed on excitation sector $j$ the radial variable $|z|^2$ has gamma
+law of shape $n-j+1$ and rate one. Use \eqref{stat:counts} and
+\eqref{stat:number} for $n$ and $j$. The omitted tail is exponentially
+small even after multiplication by any fixed polynomial in $n,|z|$,
+so its contribution to the $L$ second moment is negligible as well.
+
+On each compact annulus in momentum, $s\tau_p/D_p$ tends uniformly
+to $S_\alpha(p)$ as $s\to1$ and $D\to\infty$. Frequencies
+$0<|p|\le\delta$ contribute $O_f(\delta^3)$ to the variance by
+$\|u_p\|_\infty\lesssim v^{-1/2}$ and lattice counting. Frequencies
+$|p|>R$ cost $O_f(R^{-2})$ by the Neumann form identity.
+Finally
+\[
+ \langle f_y,S_\alpha(\sqrt{-\Delta_{\rm Neu,b}})f_y\rangle
+           = C_\alpha(f,f)+o(1)
+\]
+uniformly in the selected centers. To see this, uniformly approximate
+$\lambda\mapsto S_\alpha(\sqrt\lambda)$ on $[0,\infty]$ by polynomials
+in $e^{-\lambda}$, using compactness of the family in $\alpha$.
+For each positive integer heat time, the reflected Gaussian kernel of
+the cube differs from the free kernel by $o(1)$ on the translated
+support. Indeed the nearest reflected image is at distance at least
+$2(\sqrt B-O_f(1))$, and summing further images gives a Gaussian tail.
+The constant polynomial term is exact. Since $S_\alpha(0)=0$, there is
+no constant mode to subtract. This proves the averaged convergence of
+$\sigma_z^2$ to $C_\alpha(f,f)$. In view of \eqref{stat:lin} we have
+proved the characteristic formula, since
+$\mathcal A\|\psi-\phi\|^2=o(1)$, and also
+$\mathcal A\|A\phi\|^2=C_\alpha(f,f)+o(1)$.
+
+\subsection{Recovering the second moment on the original vector}
+
+Let $P_y$ be the indicator that all unit cells meeting the translated
+support have counts at most $C_1 D$, with $C_1$ sufficiently large.
+Only boundedly many cells enter. On the original vector
+$\mathcal A\|(1-P_y)A\psi\|^2=o(1)$ by
+\cite[Proposition~2.4]{Hard} or \cite[Lemma~2.2]{Soft}.
+Indeed the exceptional probability is exponentially small in $D$
+and fixed moments of the local counts grow at most polynomially.
+Since $\|P_y A\|^2\lesssim_f D$, \eqref{stat:counts} also gives
+$\mathcal A\|P_y A\psi_{\rm out}\|^2=o(1)$.
+
+Split $f_y$ on each selected cell $C$ into its average and a bounded
+mean-zero remainder $r_C$. After centering, the constant part is the
+cell average times $(n_C-D)/\sqrt D$. On the clipped set its square is
+bounded by $C_f D h(n_C/D-1)$. Write $N_{\perp C}$ for the count off
+the constant orbital within $C$. On each fixed $n_C$ sector,
+\[
+ d\Gamma(r_C)^2\le C_f n_C(N_{\perp C}+1)
+\]
+as forms, with $r_C$ extended by zero. In fact the constant diagonal
+entry vanishes, the mixed blocks out of excitation sector $j$ have norms
+at most $C_f\sqrt{n_C(j+1)}$, and the excited diagonal block has norm
+at most $C_f j$. The bounded overlap argument above proves the claim.
+All unit counts commute with these cell operators. After clipping and
+division by $D$ the remainder therefore costs $C_f(N_{\perp C}+1)$.
+
+Each cell is selected for a fraction $O_f(1/v)$ of centers. Moreover,
+\[
+ \sum_{C\subset b}N_{\perp C}\lesssim
+        d\Gamma\big(\min\{-\Delta_{\rm Neu,b},1\}\big).
+\]
+At the one-particle level the projection is bounded by the identity and
+by a constant times the Neumann form, by cellwise Poincar\'e.
+Split the input at frequency one and use the triangle inequality.
+Thus \eqref{stat:high} and $\mathcal A\|\eta\|^2=o(1)$ imply
+$\mathcal A\|P_y A\eta\|^2=o(1)$. This argument clips only the output
+and requires no count tail bound on a localized vector.
+
+The triangle inequality in the averaged Hilbert norm now gives
+$\mathbb E_\mu X(f)^2\le C_\alpha(f,f)+o(1)$. The reverse bound follows
+by the characteristic formula and bounded truncation of the square.
+One can pass to converging subsequences of $\alpha$ and of the tests
+in their compact families, since all preceding estimates are uniform.
+This proves second moment convergence and uniform integrability in
+the iterated limit. Testing real linear combinations and polarizing
+proves Proposition~\ref{prop:static}. \hfill$\square$
+
+\section{Momentum distribution and current}\label{sec:current}
+
+We use the static limit twice. It first forces a lower bound on the number of particles in each momentum region. These bounds exhaust the total depletion. Equality then identifies a family of vectors, including their phases, which will determine the current.
+
+Throughout this section take the limits in the stated order, passing to a limiting value of $\alpha$ in the fixed compact interval. We use $\alpha$ for this limiting value. Write $X_{\rm G}$ for the Gaussian field of Proposition~\ref{prop:static} in these units, viewed as random variables with the joint vacuum law of the commuting fields at time zero. Put $W_{\rm G}(w)=\exp(iX_{\rm G}(w))$ and
+\[
+ n_\alpha(p)=\frac{S_\alpha(p)+S_\alpha(p)^{-1}-2}{4},
+ \qquad d\bar p=(2\pi)^{-3}\,dp .
+\]
+The value of $n_\alpha$ at zero is immaterial. We use inner products linear in the second argument. A Weyl sum $P$ is a finite linear combination of $W(w)$ with $w$ real, smooth and compactly supported. Write $P_{\rm G}$ for the same combination in the Gaussian space. In particular,
+\begin{equation}\label{eq:current-static}
+ \|X(h)-P\|_{L^2(\mu)}\longrightarrow
+ \|X_{\rm G}(h)-P_{\rm G}\|_2
+ \quad(h\in C_c^\infty(\mathbb R^3;\mathbb R))
+\end{equation}
+by joint convergence and uniform integrability. Every Gaussian linear field used below can be approximated in norm by Weyl sums. First approximate its test in covariance norm by real compactly supported smooth functions, then use $\sin(tX_{\rm G}(h))/t$ as $t\to0$. The first approximation follows by truncation in Fourier space and $S_\alpha\le1$.
+
+\subsection{A comparison in the remaining coordinates}
+
+On $\Lambda_K=(\mathbb R/K\mathbb Z)^3$ use the plane waves $u_p(x)=V^{-1/2}e^{ip\cdot x}$ and the one-body density matrix $\gamma$ of trace $N$. Define
+\[
+ m_N=\frac1V\sum_{0\ne p\in(2\pi/K)\mathbb Z^3}
+                 \langle u_p,\gamma u_p\rangle\,\delta_p .
+\]
+In both models \cite[Corollary 1.2]{Hard} and \cite[Theorem 1.1]{Soft} give
+\begin{equation}\label{eq:current-mass}
+ m_N(\mathbb R^3)\longrightarrow
+ \frac{8\alpha^{3/2}}{3\sqrt\pi}
+ =\int n_\alpha(p)\,d\bar p .
+\end{equation}
+Indeed the depletion fraction is multiplied by $D$, and $D$ times the square root of the gas parameter tends to $\alpha^{3/2}$. The integral follows by radial integration, for instance with $|p|=4\sqrt{\pi\alpha}\sinh t$.
+
+Fix a cube $U$ containing the supports of the spatial tests of interest in its interior. Write $Y$ for the remaining $N-1$ variables. Set
+\[
+ s(x,Y)=\sqrt N\,\Omega(x,Y),\qquad
+ c(Y)=|U|^{-1}\int_U s(x,Y)\,dx,\qquad \eta=s-c.
+\]
+Here and below the wave functions are extended by zero and the local norms integrate over $U$ and all $Y$ with Lebesgue measure. Simultaneous translation invariance makes $\gamma$ diagonal in plane waves. With $P_0$ the global constant projection in $x$, we have
+\begin{equation}\label{eq:current-local}
+ \|s\|_{\rm loc}^2=D|U|,\qquad
+ \|\eta\|_{\rm loc}^2\le\|(1-P_0)s\|_{\rm loc}^2
+ =|U|m_N(\mathbb R^3)=O_U(1).
+\end{equation}
+For real $h\in C_c^\infty(U)$ of integral zero put
+\[
+ a(h)(Y)=\int_U h(x)s(x,Y)\,dx,\qquad
+ \|a(h)\|_2^2=\int|\widehat h(p)|^2\,dm_N(p).
+\]
+For a bounded symmetric function $F$ put
+\[
+ JF(Y)=\frac{1}{|U|\sqrt D}\int_U F(x,Y)s(x,Y)\,dx .
+\]
+Then $\|JF\|_2\le\|F\|_\infty$. For every fixed Weyl sum,
+\begin{equation}\label{eq:current-J}
+ \langle JF,JP\rangle_{L^2(dY)}=\mathbb E_\mu[\overline F P]+o(1)
+ \qquad(\|F\|_\infty\le C).
+\end{equation}
+To verify this, the count $n_U$ obeys $n_U/(D|U|)\to1$ in $L^1(\mu)$. For smooth tests the corresponding assertion follows from Proposition~\ref{prop:static}, and smooth upper and lower approximations to the indicator have arbitrarily small mean error by translation invariance. Insert this count ratio on the right of \eqref{eq:current-J} and use symmetry to get
+$(D|U|)^{-1}\int_{U\times\Lambda_K^{N-1}}\overline F P s^2\,dx\,dY$ up to $o(1)$. Omitting the first particle from the sums in $P$, with the full centering unchanged, gives a function $P_Y$ differing by $O_P(D^{-1/2})$ uniformly. Replacing $P$ by $P_Y$ and one factor of $s$ by $c$ now costs $O_P(D^{-1/2})$ for bounded $F$ by \eqref{eq:current-local}. This proves \eqref{eq:current-J}, since $JP=cP_Y/\sqrt D+O_{L^2}(D^{-1/2})$.
+
+\begin{lemma}\label{lem:current-saturation}
+In both models $m_N$ converges weakly as a finite measure to $n_\alpha(p)d\bar p$. For $h$ as above define $k_h$ by
+\[
+ \widehat k_h=\tfrac12(1-S_\alpha^{-1})\widehat h .
+\]
+Then for every Weyl sum $P$,
+\begin{equation}\label{eq:current-saturation}
+ \|a(h)-JP\|_{L^2(dY)}\longrightarrow
+ \|X_{\rm G}(k_h)-P_{\rm G}\|_2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $W=W(w)$, expand $\overline W=\overline W_Y(1-iw(x)/\sqrt D+O_w(D^{-1}))$ in the first coordinate. Symmetry and $\int h=0$ give
+\begin{align*}
+ \mathbb E_\mu[\overline W X(h)]
+ &=D^{-1/2}\int h(x)\overline W s^2\,dx\,dY\\
+ &=2\langle JW,a(h)\rangle
+    -i\Big(\int hw\,dx\Big)\mathbb E_\mu[\overline W]+o(1).
+\end{align*}
+Indeed in the constant Taylor term the $c^2$ part cancels, the $\eta^2$ part costs $O(D^{-1/2})$, and the mixed part gives the displayed pairing up to $o(1)$. In the linear term one can put $\overline W$ back in place of $\overline W_Y$ and use the count law for $hw$. The Taylor remainder costs $O(D^{-1/2})$ by \eqref{eq:current-local}. The static limit and Gaussian differentiation yield
+\[
+ \langle JW,a(h)\rangle\longrightarrow
+ \frac i2\langle w,(1-S_\alpha)h\rangle_{L^2(dx)}
+                  \mathbb E[\overline{W_{\rm G}(w)}]
+ =\mathbb E[\overline{W_{\rm G}(w)}X_{\rm G}(k_h)] .
+\]
+Expanding $\|a(h)-JP\|^2\ge0$, using \eqref{eq:current-J} and approximating $X_{\rm G}(k_h)$ by $P_{\rm G}$ therefore gives
+\begin{equation}\label{eq:current-lower}
+ \liminf \int|\widehat h|^2\,dm_N
+ \ \ge\ \|X_{\rm G}(k_h)\|_2^2
+ =\int|\widehat h|^2 n_\alpha\,d\bar p .
+\end{equation}
+The argument works on every fixed cube. It also gives \eqref{eq:current-lower} for complex mean-zero $h$ by summing the inequalities for real and imaginary parts, since both measures are even.
+
+Consider any vague subsequential limit $m$ along a diagonal sequence realizing the iterated limits. For this argument it suffices to impose static convergence on countably many tests, by choosing a countable dense family of Fourier tests below and a sequence of Weyl approximations for each. The uniform mass bound permits testing vague convergence against functions vanishing at infinity. Every smooth function compactly supported away from zero in momentum space is a uniform limit of $\widehat h$ with $h$ smooth, compactly supported and mean zero. Indeed truncate its Schwartz inverse transform in space and subtract its residual integral times a fixed smooth bump of integral one. Thus \eqref{eq:current-lower} implies $m\ge n_\alpha d\bar p$ off zero by testing squares. By \eqref{eq:current-mass} there is no mass left at zero or lost at infinity. This proves weak convergence, including tightness. In particular equality holds in \eqref{eq:current-lower} in the limit, and expanding the squared distance gives \eqref{eq:current-saturation}.
+\end{proof}
+
+\subsection{Bounded tests of finite excitation energy}
+
+Write $\mathcal E(F)=\|H^{1/2}F\|_2^2$, and fix throughout the bounds
+\begin{equation}\label{eq:current-tests}
+ \|F\|_\infty\le C,\qquad \mathcal E(F)\le C .
+\end{equation}
+The tests may vary with all parameters. With $g=Fs$, $d(Y)=\sqrt D\,JF(Y)$ and $\zeta=g-d$ we claim
+\begin{equation}\label{eq:current-test-local}
+ \|\nabla_x g\|_{\rm loc}=O_U(\sqrt D),\qquad
+ \|\zeta\|_{\rm loc}=o_U(\sqrt D).
+\end{equation}
+Indeed $\|\nabla_x s\|_{\rm loc}^2=O_U(D)$ by translation invariance and the kinetic energy upper bound from \cite[(2.11)]{Hard} or \cite[(2.8)]{Soft} (taken at $m=N$, with zero vacuum energy and nonnegative interaction). Symmetry and the ground-state form identity give
+$\|r\|_{\rm loc}^2\le\mathcal E(F)$ for $r=\nabla_x g-F\nabla_x s$, proving the first estimate. The identity holds also for bounded form-domain tests at a hard core. One tests the ground equation with $|F|^2\Omega$ and expands. This is an admissible form vector since $(u,v)\mapsto |v|^2/u$, extended by zero at the origin, is Lipschitz on the cone $|v|\le C u$ and admits a Lipschitz extension vanishing at zero. Apply the Sobolev chain rule to $(\Omega,F\Omega)$, with zero gradients almost everywhere on their common zero set.
+
+For the second estimate take a real nonconstant Neumann cosine $e$ on $U$ with eigenvalue $\lambda$, and set $v=-\nabla e/\lambda$. Then $\operatorname{div}v=e$ and $v$ is tangent to the faces. For $b(Y)=\int_U e g\,dx$, expand $\int_U e s g\,dx$ first by subtracting $c$ and then by parts, using $\nabla_x(sg)=2s\nabla_xg-sr$. This gives
+\[
+ c b+\int_U e\eta g\,dx
+ =2c b-2\int_U \eta v\cdot\nabla_xg\,dx+\int_U s v\cdot r\,dx .
+\]
+The products admit integration by parts in $W^{1,1}$ on the full cube. Thus $\int |c b|\,dY=O_e(\sqrt D)$ by Cauchy--Schwarz and \eqref{eq:current-local}. Since $s\ge0$ and $e,F$ are bounded, $|b|\le C_{e,U}(|c|+\|\eta(\cdot,Y)\|_2)$, and since $\|b\|_2=O_e(\sqrt D)$, we get $\|b\|_2^2=O_e(\sqrt D)$. The sum of squared coefficients above eigenvalue $L$ is at most $O_U(D/L)$ by the first estimate. Taking the gas limits first at fixed $L$ and then letting $L$ grow proves \eqref{eq:current-test-local}.
+
+\begin{proposition}\label{prop:current}
+For real $f\in C_c^\infty(\mathbb R^3)$ put $b_f=\int|\nabla f|^2\,dx$. For every Weyl sum $P$,
+\begin{equation}\label{eq:current-Weyl}
+ \limsup\ \sup_{F\ {\rm satisfying}\ \eqref{eq:current-tests}}
+ \left|\langle F,H W(f)\rangle_\mu-
+       \langle F,W(f)(iP+b_f)\rangle_\mu\right|
+ \le C\|X_{\rm G}(E_\alpha f)-P_{\rm G}\|_2 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let $h=-\Delta f$. Both $X(f)$ and $W(f)$ are in the operator domain at each finite volume. Indeed after multiplication by $\Omega$ the product rule in the ground equation gives an $L^2$ right hand side, with the Dirichlet condition preserved. In particular
+\[
+ \langle F,H X(f)\rangle_\mu
+  =\mathbb E_\mu[\overline F X(h)]
+     -\frac2{\sqrt D}\int \overline g\,\nabla f\cdot\nabla_x s\,dx\,dY .
+\]
+The $d$ part of $g$ contributes $-2\langle JF,a(h)\rangle$ by parts. For the $\zeta$ part split $s$ in global Fourier modes. The local squared gradient norm of its part with $|p|\le R$ is bounded by $|U| R^2 m_N(\mathbb R^3)$, so \eqref{eq:current-test-local} suffices at fixed $R$. For the remaining part $s_{>R}$ integrate by parts onto $\zeta$ and $f$. The absolute error is at most
+\[
+ \frac2{\sqrt D}
+ \left(\|\nabla f\|_\infty\|\nabla_x g\|_{\rm loc}
+      +\|\Delta f\|_\infty\|\zeta\|_{\rm loc}\right)
+ \big(|U|m_N(\{|p|>R\})\big)^{1/2}.
+\]
+Tightness makes this negligible as $R\to\infty$ after the gas limits. We conclude uniformly that
+\[
+ \langle F,H X(f)\rangle_\mu
+ =\mathbb E_\mu[\overline F X(h)]-2\langle JF,a(h)\rangle+o(1).
+\]
+Replace $a(h)$ by $JQ$ for a Weyl sum $Q$, using \eqref{eq:current-saturation} and $\|JF\|\le C$. By \eqref{eq:current-J} this replaces the pairing by $\langle F,Q\rangle_\mu$. Subtracting $\langle F,P\rangle_\mu$, the limiting upper bound on the absolute difference is, by \eqref{eq:current-static},
+\[
+ C\big(2\|X_{\rm G}(k_h)-Q_{\rm G}\|_2+
+        \|X_{\rm G}(h)-2Q_{\rm G}-P_{\rm G}\|_2\big).
+\]
+Let $Q_{\rm G}$ approach $X_{\rm G}(k_h)$ and use $h-2k_h=S_\alpha^{-1}h=E_\alpha f$.
+
+Finally the same product rule gives
+\[
+ H W(f)=W(f)\left(iH X(f)+D^{-1}\sum_j|\nabla f(x_j)|^2\right).
+\]
+The count term tends in $L^1$ to $b_f$. In the first term use the previous calculation with $\overline{W(f)}F$, whose sup norm is unchanged and whose form energy is at most $2\mathcal E(F)+2C^2 b_f$ by the product rule and translation invariance. Only the sup norm enters the final upper bound. This proves \eqref{eq:current-Weyl}.
+\end{proof}
+
+The estimate also holds for tests converging smoothly with common compact support, using the limiting tests on the Gaussian side. Indeed one cube suffices, all bounds at a fixed frequency cutoff are uniform, and the high frequency error uses the same tight measure bound. In \eqref{eq:current-saturation} varying $h$ costs at most $\|\widehat h-\widehat h_{\rm lim}\|_\infty\sqrt{m_N(\mathbb R^3)}$ in the norm of $a(h)$, while changes in the Weyl sums pass by Proposition~\ref{prop:static} and \eqref{eq:current-J}. In particular, for the dilation back to healing units divide the generator and the form by the finite-volume $\alpha$. The gradient integral for the dilated test $\alpha^{3/4}f(\sqrt\alpha\,\cdot)$ is $\alpha b_f$, and the limiting multiplier becomes $E$ after this division. The form bounds change by a bounded factor, leaving the sup norm bound unchanged.
+
+\section{From the current to real-time dynamics}\label{sec:dyn}
+
+Here and below use healing units. One can work along arbitrary sequences
+realizing the iterated limits: for a proposed violation first choose
+densities tending to zero, then volumes sufficiently large at each density
+that the upper bounds used above hold up to vanishing errors. A countable
+list of fixed tests or tolerances can be handled by diagonal selection,
+imposing the first $j$ bounds at step $j$; in particular one may enforce
+the bounds \eqref{stat:counts}--\eqref{stat:qp}, the local count tail
+estimates, the kinetic energy upper bound, and the depletion mass asymptotic
+\eqref{eq:current-mass} simultaneously, all independently of the drive time.
+The compact-family uniformity of Proposition~\ref{prop:static} also applies
+to converging smooth tests with common support and to divided differences of
+forcing tests (which extend smoothly to the time diagonal), justifying
+dominated convergence and equicontinuity across bounded observation
+intervals, including families indexed by uncountably many times. The end of
+Section~\ref{sec:current} justifies the change of units in the generator
+estimate.
+
+\subsection{Gaussian space and a core}
+Use the Gaussian probability space generated by the real fields with
+covariance $C_1$. It identifies unitarily with the Fock space in
+Theorem~\ref{thm:main} by sending $W_{\rm G}(f)$ to
+\[
+ e^{-\|u_f\|^2/2}\operatorname{Exp}(iu_f),\qquad
+ \operatorname{Exp}(z)=\bigoplus_{m\ge0} z^{\otimes m}/\sqrt{m!}.
+\]
+Here and below $W_{\rm G}(f)$ as a vector means its action on the vacuum.
+The inner products agree by the Gaussian characteristic function.
+Exponentials span a dense subspace on the probability side by uniqueness
+of Fourier transforms on each finite list of coordinates. Differentiating
+their translates gives multiplication by $X_{\rm G}(f)$ as the field
+$a^*(u_f)+a(u_f)$, since $\langle u_f,u_g\rangle$ is real for real tests.
+
+In fact the exponential span is a core for $H_{\rm G}$. The complex
+span of $u_f$ is dense for the one-particle graph norm of $E$: first
+approximate by smooth functions on compact momentum annuli, then divide
+by $\sqrt S$ there and truncate the inverse Fourier transform smoothly
+in position, with convergence in Schwartz seminorms. In each finite
+sector, symmetric products from this span are graph dense for
+multiplication by $\sum_i E(k_i)$. This follows by truncating the momenta
+and approximating by finite sums of rectangle tensors, using
+$1+(\sum E_i)^2\le C_m\prod (1+E_i^2)$ for the final factor approximation.
+Such products are obtained by mixed real derivatives at zero of
+$\operatorname{Exp}(i\sum t_j u_{f_j})$, approximated by finite
+differences. The series and its derivatives converge locally in graph
+norm by the factorial denominators. Truncation in particle number
+completes the proof of the core assertion and of surjectivity.
+The action on these vectors is
+\begin{equation}\label{eq:gaussgen}
+ H_{\rm G}W_{\rm G}(f)
+ =W_{\rm G}(f)\left(i X_{\rm G}(Ef)+b_f\right).
+\end{equation}
+Indeed differentiating the exponential vector in the direction
+$E u_f$ inserts the sum of one-particle energies and differentiating
+the scalar prefactor subtracts $\langle u_f,E u_f\rangle=b_f$.
+We allow tests such as $Ef$ defined by the Fourier multiplier in
+the completed covariance norm.
+
+\subsection{Strong convergence across the probability spaces}\label{subsec:strong}
+Call $F_N\in L^2(\mu)$ strongly convergent to $F$ in the Gaussian space
+if for each $\epsilon>0$ a Weyl sum $Q$ satisfies
+$\limsup\|F_N-Q\|_2+\|F-Q_{\rm G}\|_2<\epsilon$.
+Here $N$ indexes the gas limits. Weak convergence means bounded norms
+and convergence of pairings with every Weyl sum. Every bounded sequence
+admits a weakly converging subsequence, by separability, diagonal
+selection and the limiting inner products of Weyl sums. One can select
+first on a countable dense set of Gaussian exponentials and use the
+norm limit for differences to treat all the others.
+Pairings between weak and strong sequences converge. Weak convergence
+with convergence of norms gives strong convergence by expanding the
+distance to $Q$. Multiplication by $W(f)$ and simultaneous spatial
+translation preserve strong convergence, as is seen on the defining
+sums. In the limit translation by $y$ acts by second quantization of
+$e^{-ik\cdot y}$, since $f(\cdot-y)$ has that Fourier multiplier.
+By \eqref{eq:current-static}, $X(f)$ converges strongly to $X_{\rm G}(f)$.
+
+\begin{proposition}\label{prop:res}
+If $F_N$ converges strongly to $F$, then so does $a(H)F_N$ to
+$a(H_{\rm G})F$ for every bounded continuous function $a$ on
+$[0,\infty)$.
+\end{proposition}
+\begin{proof}
+Take first a Weyl sum $Q$ and $z>0$. The vector
+$G_N=(z+H)^{-1}Q$ has uniformly bounded supremum norm, by the
+heat semigroup representation, and bounded form energy by the spectral
+theorem. For any weak limit $G$, \eqref{eq:current-Weyl} and
+\eqref{eq:gaussgen} imply
+\[
+ \langle G,(z+H_{\rm G})W_{\rm G}(f)\rangle
+      =\langle Q_{\rm G},W_{\rm G}(f)\rangle .
+\]
+Indeed approximate $X_{\rm G}(Ef)$ in $L^2$ with Weyl sums before
+taking the weak limit and then send the approximation error to zero.
+The core property identifies $G=(z+H_{\rm G})^{-1}Q_{\rm G}$.
+This proves convergence of all matrix elements for the resolvents.
+To obtain the squared norm, use the difference quotient between
+$z$ and $z+h$, $h>0$. Its negative approximates $(z+H)^{-2}$
+in operator norm with error at most $h/z^3$, uniformly in volume.
+Thus the convergence is strong. Uniform operator bounds extend it
+to any strongly convergent input.
+
+Polynomials in $(1+\lambda)^{-1}$ approximate all continuous functions
+on the one-point compactification uniformly. This proves the assertion
+for such functions by composition. For a general bounded continuous
+$a$, first multiply by a continuous cutoff equal to one on $[0,R]$
+and zero beyond $2R$. The norm of the discarded input is bounded
+by the norm of one minus the cutoff applied to $F_N$, which has a
+limit tending to zero as $R\to\infty$.
+\end{proof}
+
+The proposition gives the unitary evolutions at every fixed time.
+Composition with the position exponentials proves the first assertion
+of Theorem~\ref{thm:main}. Pair also with simultaneous translations
+on the strongly converging vectors $X(f)$. The resulting characteristic
+functions give weak convergence of the finite joint spectral measures
+by the continuity theorem, including convergence of masses. Their first
+energy moments are exactly
+\[
+ \|H^{1/2} X(f)\|_2^2=\int|\nabla f|^2
+                  =\int E(k) S(k)|\widehat f(k)|^2\,d\bar k .
+\]
+This proves part (1) including the energy sum rule.
+
+\section{A continuously moving potential}\label{sec:drive}
+
+Let $F_N(t)$ solve $i\partial_t F_N=(H+X(f_t))F_N$ from $1$.
+At fixed volume and particle number this is a bounded, smoothly
+time-dependent perturbation. The propagator is unitary and preserves the
+operator domain. For example, the multiplier preserves this domain by
+the product rule in the original representation, continuously in graph
+norm for fixed parameters, so the interaction-picture integral equation
+can also be solved there. No uniform bound on its operator norm as a
+multiplier is needed.
+
+\subsection{A graph approximation for the driven state}\label{subsec:driven-approx}
+In the limit the equation from the vacuum with
+$H_{\rm G}+X_{\rm G}(f_t)$ has solution
+\begin{equation}\label{eq:coherent}
+ F_{\rm G}(t)=e^{i\theta(t)-\|z_t\|^2/2}\operatorname{Exp}(z_t),
+ \qquad z_t=-i\int_0^t e^{-i(t-s)E}u_{f_s}\,ds .
+\end{equation}
+Indeed $i\dot z=Ez+u_{f_t}$. Acting with $a(u)$ on
+$\operatorname{Exp}(z)$ gives $\langle u,z\rangle\operatorname{Exp}(z)$,
+so the scalar equation is solved by
+$\theta(0)=0$, $\dot\theta=-\operatorname{Re}\langle u_{f_t},z_t\rangle$.
+All polynomial momentum moments of $z_t$ and its derivative are finite
+locally uniformly in time, so the coherent series gives a $C^1$ path
+in the graph norm of $H_{\rm G}$.
+
+We claim strong convergence of $F_N(t)$ to \eqref{eq:coherent}.
+For any Weyl sum $Q$ use
+$R_N=(1+H)^{-1}Q$, $R_{\rm G}=(1+H_{\rm G})^{-1}Q_{\rm G}$.
+Both $R_N$ and $HR_N$ converge strongly to their counterparts by
+Proposition~\ref{prop:res}. Moreover $R_N$ is bounded in supremum
+norm by the sum of absolute coefficients of $Q$.
+The same bound holds for $R_{\rm G}$ in Gaussian space. Indeed the squared
+norm of a bounded continuous truncation of its modulus above that
+bound is zero by approximation with Weyl sums and the static limit.
+For every fixed $t$,
+\begin{equation}\label{eq:driven-mult}
+     X(f_t)R_N\ \longrightarrow\ X_{\rm G}(f_t)R_{\rm G}
+     \quad\text{strongly}.
+\end{equation}
+For a bounded continuous truncation of the multiplier this follows
+by approximating $R_N$ with Weyl sums and using the joint static law
+to compute norms and pairings. The omitted parts tend uniformly to
+zero by Proposition~\ref{prop:static} and the supremum bounds.
+
+The vectors $R_{\rm G}$ form a graph core by density of Weyl sums.
+On a bounded time interval the Gaussian fields map the graph domain
+boundedly to the Hilbert space, uniformly in $t$. Indeed the annihilator
+bound follows by Cauchy--Schwarz with weight $E$ in one particle
+coordinate, giving
+\[
+ \|a(u_{f_t})\xi\|\le\|u_{f_t}/\sqrt E\|\,\|H_{\rm G}^{1/2}\xi\|,
+ \qquad \|u_{f_t}/\sqrt E\|^2=\int
+             \frac{|\widehat f_t(k)|^2}{|k|^2+c^2}\,d\bar k.
+\]
+The commutator supplies the creation bound. Approximate $F_{\rm G}$
+in $C^1$ graph norm on $[0,T]$ by a finite combination of
+$R_{\rm G}$ with $C^1$ coefficients, interpolating the derivative
+with piecewise linear functions and then integrating. The initial error
+and the time integral of the norm of the Schr\"odinger residual can
+therefore be made arbitrarily small. Use the same coefficients with
+the corresponding $R_N$. The initial errors converge, as do the
+residual norms pointwise by \eqref{eq:driven-mult}. For this fixed
+approximation the norms are bounded uniformly in time and along the
+gas limits by the static second moments. The unitary variation of
+constants estimate bounds the distance to $F_N(t)$ by the initial
+error plus the integrated residual. This proves the claim.
+
+In particular the joint characteristic functions of energy and momentum
+converge by Proposition~\ref{prop:res} and translation convergence.
+In the $m$-particle component of \eqref{eq:coherent} the squared
+momentum density is $e^{-\|z_T\|^2}\prod_{j=1}^m |z_T(k_j)|^2/m!$
+relative to $\prod_j d\bar k_j$. This proves \eqref{eq:poisson}.
+Even the probability of a microscopic zero-energy measurement tends to
+$\exp(-\|z_T\|^2)$. Weak convergence gives the upper bound for this
+closed singleton, since $E$ is positive almost everywhere. The zero-energy
+eigenspace contains the initial ground state, so its probability is squeezed
+between the squared overlap lower bound and the limiting atom upper bound,
+irrespective of ground-state multiplicity.
+
+\subsection{Control of actual work}
+Weak convergence of the measurement law alone does not control energy
+that may escape to large frequencies. We prove convergence of first
+moments by controlling the work and the force during the motion.
+
+Denote driven expectations by $\langle\cdot\rangle_t$ and put
+$e_t=\langle H\rangle_t$. At fixed volume, for a time-independent
+real Lipschitz position multiplier $B$, the equation and the form
+product rule give
+\begin{equation}\label{eq:flux}
+ \left|\frac{d}{dt}\langle B\rangle_t\right|
+ \le 2\sqrt{e_t}\left\langle\sum_j|\nabla_j B|^2\right\rangle_t^{1/2}.
+\end{equation}
+Only the imaginary part of the cross term with $\nabla_j B$ contributes.
+For the energy use the identity
+\begin{equation}\label{eq:work}
+ e_t+\langle X(f_t)\rangle_t=\int_0^t\langle X(\dot f_s)\rangle_s\,ds ,
+\end{equation}
+since initially the mean of the centered multiplier is zero. This follows
+by differentiating the total energy. Equivalently one can take a
+difference quotient, using graph continuity of the solution and
+self-adjointness to combine the two terms differentiating the state.
+Thus $|e'_t|$ is bounded by the right hand side of \eqref{eq:flux}
+with $B=X(f_t)$ held fixed at the indicated time.
+
+Choose $w=\chi^2$ for a smooth compactly supported real cutoff equal
+to one on a neighborhood of all supports in $[0,T]$ and put
+$A=D^{-1}\sum_j w(x_j)$, $a_t=\langle A\rangle_t$, $a_*=\int w$.
+Then $\sum_j|\nabla_j A|^2\le C A/D$.
+For $g$ from the families $f_t,\dot f_t,\partial_j f_t$,
+$\sum_j|\nabla_j X(g)|^2\le C A$.
+Consequently
+\[
+ |e'_t|\le C\sqrt{e_t a_t},\qquad
+ |a'_t|\le C D^{-1/2}\sqrt{e_t a_t}.
+\]
+Since $e_0=0$ and $a_0=a_*$, Gronwall's inequality bounds
+$e_t+a_t$ uniformly for $0\le t\le T$. Applying \eqref{eq:flux}
+to $|A-a_*|$ and using the static second moment at time zero gives
+\[
+ \sup_{t\le T}\langle |A-a_*|\rangle_t\le C_T D^{-1/2}.
+\]
+Apply it next to $|X(g)|$, with $g$ frozen for the entire integration,
+to obtain $\sup_{g,t}\langle|X(g)|\rangle_t\le C_T$.
+For $B=(|X(g)|-R)_+$ the gradient is supported on $|X(g)|>R$
+up to null sets. Therefore
+\[
+ \langle B\rangle_t\le\langle B\rangle_0+
+ C_T\sup_{s\le T}\langle A\,{\bf1}_{|X(g)|>R}\rangle_s^{1/2}
+ \le C_T/R+C_T(R^{-1}+D^{-1/2})^{1/2}.
+\]
+These Lipschitz truncations are legitimate by the Sobolev chain
+rule. Applying the last estimate at half the tail threshold proves
+uniform integrability in the limits. The convergence of driven
+vectors now gives
+\begin{equation}\label{eq:fieldmean}
+ \langle X(g)\rangle_t\ \longrightarrow\
+             2\operatorname{Re}\langle u_g,z_t\rangle .
+\end{equation}
+Indeed use bounded continuous truncations first, as in
+\eqref{eq:driven-mult}, then let the threshold tend to infinity.
+The bounds allow integration on each fixed time interval.
+
+Finally,
+\begin{equation}\label{eq:force}
+ \langle P_{\rm tot}\rangle_t=-\int_0^t\langle X(\nabla f_s)\rangle_s\,ds .
+\end{equation}
+To justify this without differentiating the hard core, use simultaneous
+translations $T_y\psi(x)=\psi(x_1-y,\ldots,x_N-y)$ in the original
+representation. They commute with the free evolution. Differentiate
+their expectation in time using the bounded commutator
+$[X(f_s),T_y]=X(f_s-f_s(\cdot-y))T_y$, integrate, and differentiate
+in $y$ at zero. The state is in the momentum domain by finite kinetic
+energy at fixed volume, and the difference quotients of the multiplier
+are uniformly bounded there.
+
+Inserting \eqref{eq:fieldmean} into \eqref{eq:work} and
+\eqref{eq:force} gives precisely $\langle z_t,E z_t\rangle$ and
+$\langle z_t,k z_t\rangle$. To check the first identity differentiate
+$\langle z_t,E z_t\rangle+2\operatorname{Re}\langle u_{f_t},z_t\rangle$
+using $i\dot z_t=Ez_t+u_{f_t}$. Only the derivative of $u_{f_t}$
+remains. The second follows by the same equation and
+$u_{\nabla f_t}=ik u_{f_t}$. This completes the proof of
+Theorem~\ref{thm:main}.
+
+\section{The threshold and the emission law}\label{sec:drag}
+
+We prove Theorem~\ref{thm:drag} and give the limiting fluctuations on
+either side of the threshold. In this section all gas limits have
+already been taken. Write $u=|v|$, $r=|k|$, $B(r)=\sqrt{r^2+c^2}$,
+$Y(k)=(E(k),k)$, $s=E(k)-v\cdot k$, and
+$d\nu(k)=S(k)|\widehat U(k)|^2d\bar k$. Equation~\eqref{eq:poisson}
+becomes
+\[
+ d\lambda_T = \frac{2(1-\cos(Ts))}{s^2}\,d\nu,\qquad
+ M_T:=\mathbb E Y_T=\int Y\,d\lambda_T ,
+\]
+where $Y_T$ denotes the total measured pair. At $s=0$ use the value
+$T^2$. The distribution at each fixed time includes all emitted quanta.
+
+\subsection{The rates}
+For $u>0$, use spherical coordinates $k=r\omega(z,\varphi)$ with
+polar axis $v/u$ and $z$ the cosine of the polar angle. Thus
+$s=r(B(r)-uz)$ and $dk=r^2\,dr\,dz\,d\varphi$.
+The kernel $2(1-\cos(Ts))/(Ts^2)$ is an approximate identity
+of mass $2\pi$ by Plancherel. Its integral over $z$ is bounded by
+$2\pi/(ru)$, and has the full mass in the limit exactly when the
+resonance is interior, apart from the single endpoint radius.
+The remaining factors are integrable with this bound by rapid decay
+and $S(r)=r/B(r)$. Hence $M_T/T\to(\mathcal P,\mathcal F)$, where
+for $u>c$ the explicit form of \eqref{eq:rate} is
+\begin{equation}\label{eq:angular}
+ \frac1{4\pi^2u}\int_0^{\sqrt{u^2-c^2}} r^3\,dr
+ \int_0^{2\pi} |\widehat U(r\omega)|^2
+       \left(1,\frac{\omega}{B(r)}\right)d\varphi,\qquad
+       \omega=\omega(B(r)/u,\varphi).
+\end{equation}
+For $0<u\le c$ it is zero. For $u=0$ the energy is bounded by
+$4\int E^{-1}\,d\nu$ and the momentum is zero by parity.
+The resonance condition gives $\mathcal P=v\cdot\mathcal F$.
+For $\widehat U(0)\ne0$ a whole interval near zero contributes
+positively above threshold. In particular,
+\[
+ \mathcal P(v)\sim
+ \frac{|\widehat U(0)|^2}{8\pi u}(u^2-c^2)^2
+       \quad(u\downarrow c).
+\]
+For radial $U$ the momentum rate is $v\mathcal P/u^2$ for $u>0$.
+The leading threshold dependence agrees with the contact-source
+calculation of \cite[Eq.~(12)]{AP}.
+
+The instantaneous limiting force on the gas just before switch-off has
+the same long-time limit as the rate of momentum transfer measured after
+switch-off. Indeed, by \eqref{eq:fieldmean}--\eqref{eq:force} it is the
+momentum component of $M'_T$. Differentiation under the integral
+at fixed $T$ replaces the kernel by $2\sin(Ts)/s$. For fixed $r>0$
+the angular weight $Y(r\omega)|\widehat U(r\omega)|^2$ has supremum
+norm plus total variation in $z$ at most $C_m r(1+r)^{-m}$ for
+every $m$, since the meridian has length $\pi$. The sine integral
+is bounded on arbitrary intervals, so integration by parts gives a
+bound $C_m r(1+r)^{-m}/(ru)$ for the angular integral when $u>0$.
+At an interior zero the Dirichlet integral gives $2\pi/(ru)$ times
+the weight there: subtract its value near the zero and apply
+Riemann--Lebesgue to the integrable difference quotient. Outside
+the interval the integral tends to zero by the same lemma. Dominated
+convergence again gives \eqref{eq:angular} or zero. At rest the force
+vanishes by parity. The supplied power while the potential moves is
+$v$ dotted with the force, because $\dot f_t=-v\cdot\nabla f_t$.
+
+\subsection{At sound speed}
+The logarithmic growth of the number of excitations at the sonic
+threshold was stated for a Bogoliubov point source by
+Suzuki \cite[Eq.~(28)]{Suzuki} without the full angular calculation.
+For our smooth source we derive the coefficient and the microscopic
+zero-energy probability independently.
+At $u=c$ the pushforward of $\nu$ by $s$ on $(0,\infty)$ has density
+\[
+ J(s)=\frac1{(2\pi)^3 c}\int_{r_-(s)}^{r_+(s)}
+       \frac{r^2}{B(r)}
+       \int_0^{2\pi}|\widehat U(r\omega)|^2\,d\varphi\,dr,\qquad
+ z=(B(r)-s/r)/c .
+\]
+Here $r_-$ and $r_+$ solve $r(B+c)=s$ and $r(B-c)=s$,
+respectively. Since $r_-=O(s)$ and $r_+^3=(2c+O(s^{2/3}))s$
+as $s\downarrow0$,
+\[
+ J(s)=\frac{|\widehat U(0)|^2}{6\pi^2 c}s+O(s^{4/3}).
+\]
+Inserting $|Y|$ in the pushforward gives $O(s^{4/3})$.
+It follows that $\int |Y|s^{-2}d\nu<\infty$, whereas
+\[
+ \lambda_T(\mathbb R^3)=
+ \frac{|\widehat U(0)|^2}{3\pi^2 c}\log T+C_U+o(1).
+\]
+Indeed subtract the leading linear term on $(0,1)$, apply
+Riemann--Lebesgue after division by $s^2$ to the remainder,
+and use $\int_0^T(1-\cos t)\,dt/t=\log T+\text{constant}+o(1)$.
+This proves the sonic assertions, with a positive constant prefactor
+for the zero-energy probability.
+
+\subsection{Fluctuations of the transferred energy and momentum}
+For $u\le c$ the unscaled $Y_T$ has a limiting law with characteristic
+function
+\[
+ \exp\left\{\int \big(e^{i\xi\cdot Y}-1\big)\frac{2\,d\nu}{s^2}\right\}.
+\]
+The limiting mean is $\int 2Y\,s^{-2}d\nu$. Indeed $\int |Y|s^{-2}d\nu$ is finite,
+using $s\ge(c-u)r$ below threshold and the previous estimate at equality.
+The weighted pushforwards are absolutely continuous by the angular
+change of variables, or by radial monotonicity of $E$ at rest.
+Riemann--Lebesgue removes the oscillatory term. At the sonic speed
+the limiting law can thus have infinitely many small jumps while its
+first absolute moment remains finite.
+
+For $u>c$, $(Y_T-M_T)/\sqrt T$ converges to the centered Gaussian
+law with covariance
+\[
+  2\pi\int Y(k)Y(k)^{\mathsf T}\delta(s)\,d\nu(k).
+\]
+The same angular estimate gives both convergence of the second
+moment integrals divided by $T$ and boundedness of the third absolute
+moment integrals divided by $T$. In the logarithm of the centered
+Poisson characteristic function the cubic remainder is therefore
+$O_\xi(T^{-1/2})$. This Gaussian law is singular in the direction
+$(1,-v)$, in accordance with the resonance condition.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
+
+\begin{thebibliography}{99}
+\bibitem{AP} G.~E. Astrakharchik and L.~P. Pitaevskii,
+\emph{Motion of a heavy impurity through a Bose--Einstein condensate},
+Phys. Rev. A \textbf{70} (2004), 013608,
+\href{https://arxiv.org/abs/cond-mat/0307247}{cond-mat/0307247}.
+\bibitem{BBCS} C. Boccato, C. Brennecke, S. Cenatiempo and B. Schlein,
+\emph{Bogoliubov theory in the Gross--Pitaevskii limit},
+Acta Math. \textbf{222} (2019), 219--335,
+\href{https://arxiv.org/abs/1801.01389}{arXiv:1801.01389}.
+\bibitem{Bog} N. Bogoliubov, \emph{On the theory of superfluidity},
+J. Phys. (USSR) \textbf{11} (1947), 23--32.
+\bibitem{DN} J. Derezi\'nski and M. Napi\'orkowski,
+\emph{Excitation spectrum of interacting bosons in the mean-field infinite-volume limit},
+\href{https://arxiv.org/abs/1305.3641}{arXiv:1305.3641}.
+\bibitem{FJG} S. Fournais, L. Junge, T. Girardot, L. Morin, M. Olivieri
+and A. Triay, \emph{The free energy of dilute Bose gases at low temperatures
+interacting via strong potentials}, \href{https://arxiv.org/abs/2408.14222v1}{arXiv:2408.14222v1}.
+\bibitem{Goel3D} D. Goel,
+\emph{Dilute Three-Dimensional Bose Gases Become Superfluid at the Ideal-Gas Condensation Temperature, to Leading Order},
+preprint (2026), \href{https://hexagonmath.org/2612.04103}{hexagon:2612.04103},
+\href{https://doi.org/10.5281/zenodo.25365812}{doi:10.5281/zenodo.25365812}.
+\bibitem{GoelBH} D. Goel,
+\emph{Bose--Einstein Condensation Proved in the 3D Bose--Hubbard Model at Low Filling and Temperature for Every On-Site Repulsion},
+preprint (2026), \href{https://hexagonmath.org/2612.04104}{hexagon:2612.04104},
+\href{https://doi.org/10.5281/zenodo.25382748}{doi:10.5281/zenodo.25382748}.
+\bibitem{Goel2D} D. Goel,
+\emph{Berezinskii--Kosterlitz--Thouless Superfluid Transition Proven for Dilute 2D Continuum Bose Gases},
+preprint (2026), \href{https://doi.org/10.5281/zenodo.25435166}{doi:10.5281/zenodo.25435166}.
+\bibitem{Landau} L. Landau, \emph{Theory of the superfluidity of helium II},
+J. Phys. (USSR) \textbf{5} (1941), 71--90.
+\bibitem{BEC} OpenAI, \href{https://github.com/openai/math/blob/main/preprints/Ground-state-condensation-in-the-dilute-hard-sphere-gas-September-24-2026/paper.pdf}{\emph{Ground-state condensation in the dilute hard-sphere gas}},
+September 24, 2026.
+\bibitem{BECsoft} OpenAI, \href{https://github.com/openai/math/blob/main/preprints/A-density-uniform-condensate-bound-for-dilute-Bose-gases-September-27-2026/paper.pdf}{\emph{A density-uniform condensate bound for dilute Bose gases}},
+September 27, 2026.
+\bibitem{Hard} OpenAI, \href{https://github.com/openai/math/blob/main/preprints/Quantum-Depletion-and-Momentum-Distribution-in-the-Dilute-Hard-Sphere-Bose-Gas-October-5-2026/Quantum-Depletion-in-the-Dilute-Hard-Sphere-Bose-Gas.pdf}{\emph{Quantum depletion and momentum distribution in the dilute hard-sphere Bose gas}},
+October 5, 2026.
+\bibitem{Soft} OpenAI, \href{https://github.com/openai/math/blob/main/preprints/Quantum-Depletion-for-Fixed-Bounded-Repulsive-Potentials-October-5-2026/fixed-repulsion-quantum-depletion.pdf}{\emph{Quantum depletion for fixed bounded repulsive potentials}},
+October 5, 2026.
+\bibitem{Suzuki} J. Suzuki,
+\emph{Creation of excitations from a uniform impurity motion in the condensate},
+\href{https://arxiv.org/abs/1305.6749}{arXiv:1305.6749}.
+\end{thebibliography}
+\end{document}
