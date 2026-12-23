@@ -5,6 +5,9 @@
 \usepackage{lmodern,amsmath,amssymb,mathtools,amsthm,booktabs,enumitem}
 \usepackage[letterpaper,margin=1in]{geometry}
 \usepackage[expansion=false]{microtype}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
 \usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
 
 \hypersetup{
@@ -33,19 +36,19 @@
 
 \begin{center}
 \vspace{-1.2\baselineskip}
-\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25440940}{First version: December 20, 2026}.\footnotemark[1]\quad This version: December 20, 2026.
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25440940}{December 20, 2026}\footnotemark[1]\;\textperiodcentered\;\href{https://mathpreprints.org/YPXQW.WFLXA}{mathpreprints.org/YPXQW.WFLXA}
 \end{center}
 \vspace{0.5\baselineskip}
 
 \begin{abstract}
-We derive Landau's threshold for drag on a moving obstacle from the many-body Schr\"odinger evolution of a three-dimensional Bose gas at zero temperature. We treat hard spheres and fixed bounded nonnegative radial interactions of finite range and positive scattering length. Taking the thermodynamic limit before the dilute limit, we prove convergence of real-time density fluctuations on the healing scale to the free field with Bogoliubov dispersion. A smooth localized potential of fixed strength in fluctuation units produces a coherent state. We obtain the joint distribution of transferred energy and momentum and prove convergence of their means. Taking long times last gives the drag law and the instantaneous limiting force. For a uniformly moving profile of nonzero integral, the power vanishes at and below the sound speed $4\sqrt{\pi\rho a}$ and is positive above it. For such a profile at the sound speed the mean energy remains bounded while the ground-state survival probability decays by a power law.\footnotemark[2]\textsuperscript{,}\footnotemark[3]
+We derive Landau's threshold for drag on a moving obstacle from the many-body Schr\"odinger evolution of a three-dimensional Bose gas at zero temperature. We treat hard spheres and fixed bounded nonnegative radial interactions of finite range and positive scattering length. Taking the thermodynamic limit before the dilute limit, we prove convergence of real-time density fluctuations on the healing scale to the free field with Bogoliubov dispersion. A smooth localized potential of fixed strength in fluctuation units produces a coherent state. We obtain the joint distribution of transferred energy and momentum and prove convergence of their means. Taking long times last gives the drag law and the instantaneous limiting force. For a uniformly moving profile of nonzero integral, the power vanishes at and below the sound speed $4\sqrt{\pi\rho a}$ and is positive above it. For such a profile at the sound speed the mean energy remains bounded while the ground-state survival probability decays by a power law.\footnotemark[2]
 \end{abstract}
-\footnotetext[1]{Public chronology (all times UTC; \href{https://github.com/david44hello/paper_landau-zero-drag-speed-limit-dilute-bose-gas/tree/main/timestamps}{timestamp proofs} on GitHub):
+\footnotetext[1]{Public chronology (UTC; \href{https://mathpreprints.org/YPXQW.WFLXA}{mathpreprints.org/YPXQW.WFLXA} and \href{https://github.com/david44hello/paper_landau-zero-drag-speed-limit-dilute-bose-gas/tree/main/timestamps}{timestamp proofs}):
 \begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt,partopsep=0pt]
-\item \textbf{2026-12-20, 06:24 UTC} --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25440940}{doi:10.5281/zenodo.25440940} (latest version at \href{https://doi.org/10.5281/zenodo.25440939}{doi:10.5281/zenodo.25440939}); GitHub (tag \texttt{v1}): \url{https://github.com/david44hello/paper_landau-zero-drag-speed-limit-dilute-bose-gas/tree/v1}
+\item \textbf{2026-12-20, 06:24 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25440940}{doi:10.5281/zenodo.25440940} (latest \href{https://doi.org/10.5281/zenodo.25440939}{25440939}) \textperiodcentered{} \href{https://github.com/david44hello/paper_landau-zero-drag-speed-limit-dilute-bose-gas/tree/v1}{GitHub v1}
+\item \textbf{2026-12-23, 12:35 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25563870}{doi:10.5281/zenodo.25563870} $\cdot$ \href{https://github.com/david44hello/paper_landau-zero-drag-speed-limit-dilute-bose-gas/tree/v2}{GitHub v2}
 \end{itemize}}
-\footnotetext[2]{Lean formalization forthcoming.}
-\footnotetext[3]{Polished version of paper forthcoming.}
+\footnotetext[2]{Lean~4 source: \url{https://github.com/david44hello/paper_landau-zero-drag-speed-limit-dilute-bose-gas/tree/v2/lean} (Theorems~\ref{thm:main} and~\ref{thm:drag}, the limit of the instantaneous force in Section~\ref{sec:drag}, and the survival probability of the ground space in Section~\ref{sec:drive}, each for hard spheres and for bounded potentials, stated as eleven theorems and checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32; Palomar entry: \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-23-000091&version=1}). They are proved using only Lean's three standard axioms and estimates for the ground state from two preprints, which are taken as hypotheses: Lemma~4.2, Proposition~2.4, Corollary~1.2, and the energy bound~(2.11) of~\cite{Hard} for hard spheres, and Lemmas~2.2 and~3.4 and Theorem~1.1 of~\cite{Soft} for bounded potentials. What the proofs need of Lemma~2.1 of~\cite{Hard} and Section~2.1 of~\cite{Soft}, on the ground space at fixed volume, is proved in Lean. No step of this paper is assumed. The existence of ground states along the gas limit is among the eleven theorems, and it uses none of the estimates. The theorems are stated for every ground vector, uniformly. For mixtures of ground vectors they follow by linearity, and this step is not in Lean. For bounded potentials the existence of the zero-energy scattering solution is standard and is not proved in Lean. Further statements of Section~6.1, among them the behavior of the power just above the speed of sound, the constant term in Section~6.2, and Section~6.3 are not formalized.}
 
 \section{The moving obstacle problem}
 
@@ -168,7 +171,7 @@ take the infinite-time limit at fixed gas parameter.
 Astrakharchik and Pitaevskii \cite{AP} derived the drag on a heavy
 point impurity using the Gross--Pitaevskii equation, and Suzuki \cite{Suzuki}
 predicted the logarithmic growth of the excitation count at the sonic threshold
-for a Bogoliubov point source without giving the full angular calculation.
+for a Bogoliubov point source.
 Our test is smooth on the healing scale. We derive the field producing the
 drag directly from the many-body Hamiltonian in the stated order of limits,
 retain its joint energy and momentum statistics, pass the actual work to the
@@ -1066,7 +1069,7 @@ $v$ dotted with the force, because $\dot f_t=-v\cdot\nabla f_t$.
 \subsection{At sound speed}
 The logarithmic growth of the number of excitations at the sonic
 threshold was stated for a Bogoliubov point source by
-Suzuki \cite[Eq.~(28)]{Suzuki} without the full angular calculation.
+Suzuki \cite[Eq.~(28)]{Suzuki}.
 For our smooth source we derive the coefficient and the microscopic
 zero-energy probability independently.
 At $u=c$ the pushforward of $\nu$ by $s$ on $(0,\infty)$ has density
@@ -1121,7 +1124,7 @@ $O_\xi(T^{-1/2})$. This Gaussian law is singular in the direction
 $(1,-v)$, in accordance with the resonance condition.
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
 
 \begin{thebibliography}{99}
 \bibitem{AP} G.~E. Astrakharchik and L.~P. Pitaevskii,
