@@ -1,0 +1,224 @@
+version: v0.4
+project:
+  name: >-
+    Zero drag up to the speed of sound in a dilute Bose gas, from depletion estimates
+  description: >-
+    Eleven compared theorems on N bosons on a flat three-dimensional torus, with a hard core or a
+    fixed bounded nonnegative radial pair potential of finite range that is not almost
+    everywhere zero, at zero temperature. The Hamiltonian is
+    given by its closed quadratic form, and every convergence statement about the gas holds
+    uniformly for all ground vectors
+    in the iterated limit: large tori at fixed density first, then small density. Lengths are
+    measured in units of the healing length. (1) Ground-state expectations of products of time
+    translates of density-field exponentials converge to those of a free field with Bogoliubov
+    dispersion, and the joint energy and momentum law of one density insertion converges with its
+    first energy moment. (2) A smooth potential with compact support that acts for a fixed time turns the ground state
+    into a state whose joint law of energy and momentum converges to the law of a Poisson sum. The
+    means converge, and the state converges strongly to a coherent state up to a phase. (3) For a
+    smooth profile with compact support that moves with velocity v, the limiting rates of energy and momentum transfer tend for
+    long times to an explicit angular integral. These long-time rates vanish for |v| at most the
+    speed of sound c, the power is v times the force, and the power is positive for |v| > c if the
+    profile has a nonzero integral. At |v| = c the limiting mean energy stays bounded, and for a profile with nonzero
+    integral the probability of zero energy decays by a power law. (4) The mean force just before
+    switch-off has a gas limit, which tends for long times to the same drag force. (5) The probability that the gas stays in its ground space converges to the
+    exponential of minus the mean number of excitations. (6) Ground vectors exist in the gas limit. The theorems
+    on (1) to (5) assume estimates for the ground state that two other preprints prove. Each of them
+    carries those for its interaction as a hypothesis, HardInputs or SoftInputs. (6) needs none of them.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math-ph, cond-mat.quant-gas]
+  msc2020: [82C10, 82D50, 81V73, 82B10]
+sources:
+- title: "Quantum Mechanics Proves Landau's Zero-Drag Speed Limit in a Dilute Bose Gas"
+  authors: [Dave Goel]
+  id: "10.5281/zenodo.25440939"
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25440939
+  relationship: formalizes
+  note: >-
+    Preprint, December 20, 2026. The formalization covers Theorems 1.1 and 1.2, the instantaneous
+    force of Section 6.1 and the survival probability of Sections 5.1 and 6.2. The numbers are those of the
+    first version (doi:10.5281/zenodo.25440940).
+- title: "Quantum depletion and momentum distribution in the dilute hard-sphere Bose gas"
+  authors: [OpenAI]
+  id: "https://github.com/openai/math/tree/main/preprints/Quantum-Depletion-and-Momentum-Distribution-in-the-Dilute-Hard-Sphere-Bose-Gas-October-5-2026"
+  type: paper
+  location: https://github.com/openai/math/blob/main/preprints/Quantum-Depletion-and-Momentum-Distribution-in-the-Dilute-Hard-Sphere-Bose-Gas-October-5-2026/Quantum-Depletion-in-the-Dilute-Hard-Sphere-Bose-Gas.pdf
+  relationship: other
+  note: >-
+    Preprint, October 5, 2026. Source of the hypothesis HardInputs: Lemma 4.2 at the larger box
+    scale and with cells of side one (HardBoxEstimate), Proposition 2.4 for one site (HardCounts),
+    Corollary 1.2 (Depletion) and (2.11) with m = N (HardEnergyBound). What is needed of Lemma 2.1
+    (HardGroundSpace) is proved.
+- title: "Quantum depletion for fixed bounded repulsive potentials"
+  authors: [OpenAI]
+  id: "https://github.com/openai/math/tree/main/preprints/Quantum-Depletion-for-Fixed-Bounded-Repulsive-Potentials-October-5-2026"
+  type: paper
+  location: https://github.com/openai/math/blob/main/preprints/Quantum-Depletion-for-Fixed-Bounded-Repulsive-Potentials-October-5-2026/fixed-repulsion-quantum-depletion.pdf
+  relationship: other
+  note: >-
+    Preprint, October 5, 2026. Source of the hypothesis SoftInputs: Lemma 3.4 at the larger box
+    scale and with cells of side one (SoftBoxEstimate), Lemma 2.2 for one unit cell (SoftCounts),
+    and Theorem 1.1 (Depletion). What is needed of Section 2.1 (SoftGroundSpace) is proved.
+- title: "Theory of the superfluidity of helium II"
+  authors: [L. Landau]
+  id: "Landau 1941"
+  type: paper
+  relationship: background
+  note: >-
+    J. Phys. (USSR) 5 (1941), 71-90. The criterion for a threshold of the drag.
+- title: "Creation of excitations from a uniform impurity motion in the condensate"
+  authors: [J. Suzuki]
+  id: "arXiv:1305.6749"
+  type: paper
+  location: https://arxiv.org/abs/1305.6749
+  relationship: background
+  note: >-
+    The logarithmic growth of the number of excitations at the speed of sound, for a point source.
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: >-
+    Zero drag up to the speed of sound in a dilute Bose gas, from depletion estimates
+  abstract: >-
+    Machine-checked proofs, from cited estimates for the ground state, that the density field of a
+    dilute Bose gas on the healing scale converges in real time to a free field with Bogoliubov
+    dispersion, that the energy and momentum law of the gas after a moving potential of fixed strength
+    in fluctuation units converges to that of a Poisson sum, and that the drag after the gas limit and then for long times vanishes up
+    to the speed of sound and is positive above it if the potential has a nonzero integral.
+status:
+  completeness: complete
+  scope: >-
+    The compared theorems state Theorems 1.1 and 1.2 of the paper, the limit of the instantaneous
+    force and the survival probability, each for hard spheres and for bounded potentials. The
+    estimates of the two cited preprints are hypotheses. Not formalized are the step to mixtures of
+    ground states (Section 1.4), the behaviour of the power just above the speed of sound,
+    the force for radial profiles, the energy bound and the exact vanishing of momentum and force at rest, and the formula for the power supplied during the motion (Section 6.1), the constant term of the logarithm in Section 6.2, and
+    Section 6.3. RegistryChallenge.lean has one open
+    proof for each compared theorem and for each lemma that a definition needs. No other file has
+    open proofs.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Claude, Gemini, ChatGPT]
+    tool_setup: "Written with the help of AI: Claude, Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    The theorems hold for one ground vector, uniformly. For mixtures the paper adds a linearity
+    argument that is not formalized. The drag law is the angular integral of Section 6.1, as in the
+    paper. The cited box estimates are stated at the larger of the two box scales and with cells of
+    side one, which is how the paper uses them. The scattering length of a bounded potential is
+    defined by the integral equation of the scattering solution.
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+alignment:
+  namespace: LandauDrag
+  statements:
+  - source: "Theorem 1.1, hard spheres"
+    lean: LandauDrag.theorem_1_1_hard
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Both parts for hard spheres of exclusion distance a, from the cited inputs HardInputs:
+      products of time translates of Weyl operators, joint energy and momentum law of a density
+      insertion with its first energy moment, and for the driven state existence, Poisson law,
+      convergence of the means and strong convergence to a coherent state up to a phase.
+  - source: "Theorem 1.1, bounded potentials"
+    lean: LandauDrag.theorem_1_1_soft
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      The same for a fixed bounded nonnegative radial pair potential of finite range that is not
+      almost everywhere zero, with scattering length a, from the cited inputs SoftInputs.
+  - source: "Theorem 1.2, hard spheres"
+    lean: LandauDrag.theorem_1_2_hard
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For hard spheres, from the cited inputs HardInputs: the rates of energy and momentum transfer
+      tend to the angular integral (6.1), P = v . F, the power is positive above the speed c if the
+      profile has a nonzero integral, and at the speed c the mean energy is bounded and the mass at
+      zero energy is T^(-x + o(1)) with x = abs(U^(0))^2/(3 pi^2 c).
+  - source: "Theorem 1.2, bounded potentials"
+    lean: LandauDrag.theorem_1_2_soft
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      The same for a fixed bounded nonnegative radial pair potential of finite range that is not
+      almost everywhere zero, from the cited inputs SoftInputs.
+  - source: "Theorem 1.2, threshold in physical units"
+    lean: LandauDrag.threshold_physical
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      The speed c is 4 sqrt(pi) in units of the inverse healing length, that is 4 sqrt(pi rho a) in
+      physical units, for rho a > 0.
+  - source: "Abstract and Section 6.1, instantaneous force, hard spheres"
+    lean: LandauDrag.force_hard
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      The mean of the force just before switch-off has the gas limit limitForce, this is the time
+      derivative of the limiting mean momentum, and it tends to the drag force of Theorem 1.2 for
+      long times. For hard spheres, from the cited inputs HardInputs.
+  - source: "Abstract and Section 6.1, instantaneous force, bounded potentials"
+    lean: LandauDrag.force_soft
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      The same for a fixed bounded nonnegative radial pair potential of finite range that is not
+      almost everywhere zero, from the cited inputs SoftInputs.
+  - source: "Abstract, Sections 5.1 and 6.2, survival probability, hard spheres"
+    lean: LandauDrag.survival_hard
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      The mass of the joint law of the driven gas at zero energy converges to exp(-lambda_T(R^3)).
+      For a moving profile at the speed c the quotient lambda_T(R^3)/log T tends to abs(U^(0))^2/(3
+      pi^2 c). For hard spheres, from the cited inputs HardInputs.
+  - source: "Abstract, Sections 5.1 and 6.2, survival probability, bounded potentials"
+    lean: LandauDrag.survival_soft
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      The same for a fixed bounded nonnegative radial pair potential of finite range that is not
+      almost everywhere zero, from the cited inputs SoftInputs.
+  - source: "Ground vectors exist, hard spheres"
+    lean: LandauDrag.ground_exists_hard
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For small density every large torus with density close to it has a ground vector. Then the
+      theorems are not empty. For hard spheres, without a cited input.
+  - source: "Ground vectors exist, bounded potentials"
+    lean: LandauDrag.ground_exists_soft
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      The same for a fixed bounded nonnegative radial pair potential of finite range that is not
+      almost everywhere zero, without a cited input.

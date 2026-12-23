@@ -1,0 +1,33 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "LandauDrag.theorem_1_1_hard",
+    "LandauDrag.theorem_1_1_soft",
+    "LandauDrag.theorem_1_2_hard",
+    "LandauDrag.theorem_1_2_soft",
+    "LandauDrag.threshold_physical",
+    "LandauDrag.force_hard",
+    "LandauDrag.force_soft",
+    "LandauDrag.survival_hard",
+    "LandauDrag.survival_soft",
+    "LandauDrag.ground_exists_hard",
+    "LandauDrag.ground_exists_soft",
+    "LandauDrag.cutFun_spec",
+    "LandauDrag.measurePreserving_relabel",
+    "LandauDrag.tensor_memLp",
+    "LandauDrag.tensorFun_spec",
+    "LandauDrag.measurableSet_cell",
+    "LandauDrag.measurable_countIn",
+    "LandauDrag.cosine_memLp",
+    "LandauDrag.isClosed_energySpace",
+    "LandauDrag.isClosed_momentumSpace"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
