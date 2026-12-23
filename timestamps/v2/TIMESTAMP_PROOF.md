@@ -9,7 +9,7 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 - **Proof Package Generated:** `2026-12-23 12:35:34 UTC`
 - **Manifest (`SHA256SUMS.txt`) SHA-256:** `1d7c3ed979b8a6fcd41b5445aff18bffb161e72ed112667f4cc365f0be3cc321`
 - **RFC 3161 Trusted Timestamp (Instant UTC):** **VERIFIED — 2026-12-23 12:35:31 UTC** (signed by DigiCert, serial `0x69198DEA3CB058FC568118FF9E90A174`; verified locally with OpenSSL against system CA root bundle)
-- **OpenTimestamps (Bitcoin Blockchain):** **Pending Bitcoin confirmation — submitted 2026-12-23 12:35 UTC** (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- **OpenTimestamps (Bitcoin Blockchain):** **Confirmed in Bitcoin block #981310 at 2026-12-23 13:40:58 UTC** (block hash `00000000000000000001fe1082397c799ddb6e8ba04a8bb286c18b8d3b74e639`; cryptographically verified merkle root)
 
 ## Certified Files & Exact SHA-256 Fingerprints
 | File | Size (bytes) | SHA-256 |
@@ -20,8 +20,8 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 ## Cryptographic Proof Files in This Folder
 - **RFC 3161 (`.tsr`):** `SHA256SUMS.txt.tsr` certifies `SHA256SUMS.txt` (SHA-256 `1d7c3ed979b8a6fcd41b5445aff18bffb161e72ed112667f4cc365f0be3cc321`) at **`2026-12-23 12:35:31 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
 - **RFC 3161 (`.tsr`):** `landau_zero_drag_speed_limit_dilute_bose_gas_v2.pdf.tsr` certifies `landau_zero_drag_speed_limit_dilute_bose_gas_v2.pdf` (SHA-256 `1c035ef27a89023e09eac3824fa3010811e7da794785b4b040cbdd3e0fa0e2ea`) at **`2026-12-23 12:35:31 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
-- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `1d7c3ed979b8a6fcd41b5445aff18bffb161e72ed112667f4cc365f0be3cc321`) — **Pending Bitcoin confirmation — submitted 2026-12-23 12:35 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
-- **OpenTimestamps (`.ots`):** `landau_zero_drag_speed_limit_dilute_bose_gas_v2.pdf.ots` certifies `landau_zero_drag_speed_limit_dilute_bose_gas_v2.pdf` (SHA-256 `1c035ef27a89023e09eac3824fa3010811e7da794785b4b040cbdd3e0fa0e2ea`) — **Pending Bitcoin confirmation — submitted 2026-12-23 12:35 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
+- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `1d7c3ed979b8a6fcd41b5445aff18bffb161e72ed112667f4cc365f0be3cc321`) — **Confirmed in Bitcoin block #981310 at `2026-12-23 13:40:58 UTC`** (block `00000000000000000001fe1082397c799ddb6e8ba04a8bb286c18b8d3b74e639`).
+- **OpenTimestamps (`.ots`):** `landau_zero_drag_speed_limit_dilute_bose_gas_v2.pdf.ots` certifies `landau_zero_drag_speed_limit_dilute_bose_gas_v2.pdf` (SHA-256 `1c035ef27a89023e09eac3824fa3010811e7da794785b4b040cbdd3e0fa0e2ea`) — **Confirmed in Bitcoin block #981310 at `2026-12-23 13:40:58 UTC`** (block `00000000000000000001fe1082397c799ddb6e8ba04a8bb286c18b8d3b74e639`).
 
 ## Public Links & Third-Party Web Archives
 - **Zenodo:** https://zenodo.org/records/25563870
