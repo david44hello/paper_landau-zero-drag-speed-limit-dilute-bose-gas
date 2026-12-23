@@ -34,8 +34,9 @@ Earlier versions remain available at their tags.
 Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
 
 - **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_landau-zero-drag-speed-limit-dilute-bose-gas/blob/main/timestamps/v1/TIMESTAMP_PROOF.md) | RFC 3161 (DigiCert): `2026-12-20 06:24:46 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #980892** (`2026-12-20 06:34:22 UTC`)
+- **`v2`** — [`timestamps/v2/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_landau-zero-drag-speed-limit-dilute-bose-gas/blob/main/timestamps/v2/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v2/SHA256SUMS.txt`](https://github.com/david44hello/paper_landau-zero-drag-speed-limit-dilute-bose-gas/blob/main/timestamps/v2/SHA256SUMS.txt) (2 files: PDF, source archive) | RFC 3161 (DigiCert): `2026-12-23 12:35:31 UTC` (verified) | Bitcoin (OpenTimestamps): Pending Bitcoin confirmation (submitted `2026-12-23 12:35 UTC`)
 
-The tag-time `SHA256SUMS` manifest certified by each proof is preserved verbatim at its release tag.
+Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.
 
 *Verify independently:* drag any `.ots` file together with its certified file onto [opentimestamps.org](https://opentimestamps.org), or verify any `.tsr` file with `openssl ts -verify`.
 <!-- TIMESTAMP_PROOFS_END -->
